@@ -34,17 +34,17 @@
             overflow-x: hidden;
         }
 
-        /* --- STICKY TRANSPARENT OVERLAY NAV --- */
+        /* --- NAV STYLING --- */
         nav.genesis-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 2rem 3rem;
-            background: linear-gradient(180deg, rgba(13, 13, 13, 0.7) 0%, rgba(13, 13, 13, 0) 100%);
-            position: absolute;
+            border-bottom: 1px solid var(--border-muted);
+            background: rgba(13, 13, 13, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
             z-index: 100;
         }
 
@@ -52,7 +52,6 @@
             font-weight: 700;
             font-size: 1.2rem;
             letter-spacing: 0.1em;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .nav-menu {
@@ -67,14 +66,13 @@
             color: var(--text-white);
             text-decoration: none;
             transition: color 0.2s ease;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .nav-menu a:hover {
             color: var(--accent-red);
         }
 
-        /* --- UNBOXED FULL-WIDTH IMMERSIVE HERO VIEWPORT --- */
+        /* --- FULL-BLEED EXTENDED HERO SPLASH SECTION --- */
         .hero-viewport-extended {
             width: 100vw;
             position: relative;
@@ -82,11 +80,14 @@
             right: 50%;
             margin-left: -50vw;
             margin-right: -50vw;
-            height: 600px;
-            background: linear-gradient(180deg, rgba(13, 13, 13, 0.2) 0%, rgba(13, 13, 13, 0.8) 75%, var(--bg-black) 100%), 
+        }
+
+        .hero-banner-card {
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(13,13,13,0.95) 95%), 
                         url('./image1.png');
             background-size: cover;
             background-position: center;
+            height: 600px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -95,29 +96,26 @@
             padding: 2rem;
         }
 
-        .hero-viewport-extended h1 {
+        .hero-banner-card h1 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 5.5rem;
+            font-size: 5rem;
             font-weight: 800;
             line-height: 1.0;
             letter-spacing: -0.03em;
             text-transform: uppercase;
-            margin-bottom: 0.75rem;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            margin-bottom: 0.8rem;
         }
 
-        .hero-viewport-extended h2 {
+        .hero-banner-card h2 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             font-weight: 500;
-            letter-spacing: 0.15em;
+            letter-spacing: -0.01em;
             color: var(--text-white);
             text-transform: uppercase;
-            opacity: 0.9;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
         }
 
-        /* --- CONTENT WRAPPER ARCHITECTURE --- */
+        /* --- THE CORE KNOWLEDGE ARCHITECTURE --- */
         .content-container {
             max-width: 1100px;
             margin: 0 auto;
@@ -133,7 +131,7 @@
             margin-bottom: 6rem;
         }
 
-        /* --- TECHNICAL CONCEPT CARDS --- */
+        /* --- TECHNICAL VISUAL SECTIONS --- */
         .visual-knowledge-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -183,7 +181,7 @@
             text-shadow: 0px 2px 4px rgba(0,0,0,0.8);
         }
 
-        /* --- RUNNING HORIZONTAL MARQUEE --- */
+        /* --- TICKER MARQUEE EFFECT --- */
         .ticker-wrap {
             width: 100vw;
             background-color: var(--surface-dark);
@@ -224,7 +222,7 @@
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* --- THE MODULE NAVIGATION MATRIX --- */
+        /* --- THE MULTI-PAGE DIRECTORY MATRIX --- */
         .directory-section h2 {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 2.2rem;
@@ -238,6 +236,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
+            margin-bottom: 6rem;
         }
 
         .directory-link-card {
@@ -283,9 +282,39 @@
             color: var(--text-white);
         }
 
+        /* --- APENDED MAP VISUAL LAYOUT --- */
+        .encyclopedia-map-footer {
+            border-top: 1px solid var(--border-muted);
+            padding-top: 4rem;
+            text-align: center;
+        }
+
+        .encyclopedia-map-footer h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .map-graphic-container {
+            width: 100%;
+            border: 1px solid var(--border-muted);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #111;
+        }
+
+        .map-graphic-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: lighten; /* Blends visual tracking lines neatly into dark theme */
+        }
+
         @media (max-width: 900px) {
-            .hero-viewport-extended h1 { font-size: 3.5rem; }
-            .hero-viewport-extended h2 { font-size: 1.2rem; }
+            .hero-banner-card h1 { font-size: 3.5rem; }
+            .hero-banner-card h2 { font-size: 1.6rem; }
             .visual-knowledge-grid { grid-template-columns: 1fr; }
             .directory-grid { grid-template-columns: 1fr; }
         }
@@ -293,7 +322,7 @@
 </head>
 <body>
 
-    <!-- OVERLAY NAV SYSTEM -->
+    <!-- NAV SYSTEM -->
     <nav class="genesis-nav">
         <div class="nav-logo">PREEOM'S DSA®</div>
         <div class="nav-menu">
@@ -302,20 +331,22 @@
         </div>
     </nav>
 
-    <!-- FULL-WIDTH EXTENDED IMMERSIVE CANVAS -->
+    <!-- FULL-BLEED HERO VIEWPORT CONTAINER -->
     <main class="hero-viewport-extended">
-        <h1>PREEOM'S DSA®</h1>
-        <h2>Big o.</h2>
+        <div class="hero-banner-card">
+            <h1>PREEOM'S DSA®</h1>
+            <h2>WE BUILD COMPUTATION.</h2>
+        </div>
     </main>
 
-    <!-- ARCHITECTURE CONTENT CANVAS -->
+    <!-- CORE ARCHITECTURE INTERFACES -->
     <section class="content-container">
         
         <div class="manifesto-block">
-            I will master and engineer everything from basic arrays to complex multi-dimensional graphs, with mathematical rigor you can trust. We work through structural patterns to deliver absolute code optimization in an efficient manner.
+            We master and engineer everything from basic arrays to complex multi-dimensional graphs, with mathematical rigor you can trust. We work through structural patterns to deliver absolute code optimization in an efficient manner.
         </div>
 
-        <!-- HIGH-QUALITY DATA VISUALIZATIONS -->
+        <!-- HIGH-QUALITY VISUAL MEDIA GRAPHICS -->
         <div class="visual-knowledge-grid">
             <div class="visual-card">
                 <h3>Linear Materializations</h3>
@@ -333,7 +364,7 @@
             </div>
         </div>
 
-        <!-- MARQUEE ENGINE -->
+        <!-- RUNNING MARQUEE TICKER -->
         <div class="ticker-wrap">
             <div class="ticker">
                 <span>Arrays & Hashing</span>
@@ -348,7 +379,7 @@
             </div>
         </div>
 
-        <!-- TARGET LINK MATRIX DIRECTORY -->
+        <!-- MODULE DIRECTORY LINKS -->
         <div class="directory-section" id="directory">
             <h2>The Curated Blueprint Archive</h2>
             <div class="directory-grid">
@@ -449,6 +480,14 @@
                     <div class="arrow-icon">→</div>
                 </a>
 
+            </div>
+        </div>
+
+        <!-- APPENDED MAP VISUAL FOOTER -->
+        <div class="encyclopedia-map-footer">
+            <h3>Fig II. Systemic Interconnection Map Framework</h3>
+            <div class="map-graphic-container">
+                <img src="https://cdn-media-1.freecodecamp.org/images/1*KfZYFUT2OKfjekJlCeYvuQ.jpeg" alt="DSA Structural Map Paradigm">
             </div>
         </div>
 
