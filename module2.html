@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREEOM'S DSA // MODULE 1 ARCHIVE</title>
+    <title>PREEOM'S DSA // MODULE 2 ARCHIVE</title>
     
-    <!-- Bold Sans-Serif & Technical Monospace Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
-    <!-- KaTeX Engines for Beautiful Mathematical Proof Renders -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
@@ -214,53 +212,41 @@
 <body>
 
     <div class="workspace-wrapper">
-        <!-- TOP NAVIGATION BAR -->
         <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
 
-        <h1>Module 1: Arrays, Hashing, & Matrix Analysis</h1>
-        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry[cite: 1].</div>
+        <h1>Module 2: Two Pointers & Sliding Window Dynamics</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
 
-        <!-- THEORETICAL KNOWLEDGE CONTAINER -->
         <section class="theory-section">
             <h2>Core Theoretical Knowledge</h2>
 
             <div class="theory-block">
-                <h3>I. Sequential Arrays</h3>
-                <p>An Array represents a continuous segment of allocated hardware RAM configured to preserve matching data values. Because elements are arranged back-to-back, calculating the memory destination of an arbitrary item happens immediately via static offsets.</p>
-                <p>For an architecture starting at root vector address \( \alpha \) where every matching component uses \( W \) bytes, the location offset for tracking position \( i \) parses as:</p>
+                <h3>I. Converging Edge Pointers (Two Pointers)</h3>
+                <p>The Converging Two-Pointer technique optimizes search patterns on ordered linear data structures. Instead of utilizing nested loops which degrade runtime performance to quadratic scales, two distinct indices are initialized at opposite boundaries of the collection and march inward based on conditional assertions.</p>
+                <p>For a sorted array \( A \) searching for a target pair matching sum \( T \), the conditional pointer updates proceed dynamically based on the current evaluation:</p>
                 <div class="equation-box">
-                    $$\text{Address}(A[i]) = \alpha + i \times W$$
+                    $$\text{If } A[\text{left}] + A[\text{right}] < T \implies \text{left} \leftarrow \text{left} + 1$$
+                    $$\text{If } A[\text{left}] + A[\text{right}] > T \implies \text{right} \leftarrow \text{right} - 1$$
                 </div>
                 <ul class="bounds-list">
-                    <li>▪ Random Access: <strong>O(1)</strong> (Direct pointer evaluation calculation).</li>
-                    <li>▪ Linear Scan Lookup: <strong>O(N)</strong> (Requires traversing items sequentially).</li>
-                    <li>▪ Arbitrary Deletion / Insertion: <strong>O(N)</strong> (Worst case forces elements shifting to handle memory continuity).</li>
+                    <li>▪ Time Complexity: <strong>O(N)</strong> (Each element is inspected at most once).</li>
+                    <li>▪ Space Complexity: <strong>O(1)</strong> (Operates entirely in-place utilizing direct index trackers).</li>
                 </ul>
             </div>
 
             <div class="theory-block">
-                <h3>II. Hash Maps & Set Cardinality</h3>
-                <p>Hash Tables map user strings or numeric keys directly to continuous table array indices via an optimized deterministic modular assignment function \( h(k) \). Conflict occurrences—where two disparate unique keys map to matching slot keys (\( h(k_1) = h(k_2) \))—are mitigated via structural bucket chains or sequential linear open allocation discovery.</p>
-                <p>The allocation density load constraints are represented mathematically by the density variable fraction \( \lambda \):</p>
+                <h3>II. Sliding Window Dynamics</h3>
+                <p>The Sliding Window framework transforms nested tracking problems over contiguous subsegments into a unified linear pass. It maintains a continuous range bounded by a left and right pointer that expands or contracts dynamically to satisfy an algorithmic property.</p>
+                <p>For dynamic allocation states tracking an arbitrary substring feature configuration, the sliding boundary constraints track as follows:</p>
                 <div class="equation-box">
-                    $$\lambda = \frac{N}{M}$$
+                    $$\text{Window Size} = \text{right} - \text{left} + 1$$
                 </div>
-                <p>Where \( N \) corresponds to your total entries payload data, and \( M \) corresponds to the complete physical slot availability mapping sizes.</p>
                 <ul class="bounds-list">
-                    <li>▪ Structural Amortized Bounds: <strong>O(1)</strong> execution profile for standard Search, Save, and Delete iterations.</li>
+                    <li>▪ Structural Amortized Bounds: <strong>O(N)</strong> execution profile. Even though the left pointer nestedly catches up to the right pointer, each pointer visits any given index a maximum of one time across the entire execution cycle.</li>
                 </ul>
-            </div>
-
-            <div class="theory-block">
-                <h3>III. Matrix Grid Topologies</h3>
-                <p>Matrices sequence multidimensional array grids across linear hardware arrays. In Row-Major alignment mappings, components populate rows continuously one after the other. The calculation rule to discover position element \( M[r][c] \) inside a grid with row parameters containing \( C \) columns parses as:</p>
-                <div class="equation-box">
-                    $$\text{Offset}(M[r][c]) = r \times C + c$$
-                </div>
             </div>
         </section>
 
-        <!-- DATA REGISTRY GRID SECTION -->
         <section class="table-section">
             <h2>Archival Registry Table (25 Elements)</h2>
             
@@ -279,229 +265,229 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="td-id">#01</td>
-                            <td class="td-name">Two Sum</td>
-                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td>Complement Map Table</td>
-                            <td><a href="https://leetcode.com/problems/two-sum/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#02</td>
-                            <td class="td-name">Contains Duplicate</td>
-                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td>Set Cardinality Verification</td>
-                            <td><a href="https://leetcode.com/problems/contains-duplicate/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#03</td>
-                            <td class="td-name">Valid Anagram</td>
+                            <td class="td-id">#26</td>
+                            <td class="td-name">Valid Palindrome</td>
                             <td class="td-diff" style="color: var(--easy-color);">Easy</td>
                             <td class="td-comp">\(O(N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Frequency Distribution Array</td>
-                            <td><a href="https://leetcode.com/problems/valid-anagram/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Converging Edge Check</td>
+                            <td><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#04</td>
-                            <td class="td-name">Group Anagrams</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N \cdot K \log K)\)</td>
-                            <td class="td-comp">\(O(N \cdot K)\)</td>
-                            <td>Categorization Key Mapping</td>
-                            <td><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#05</td>
-                            <td class="td-name">Top K Frequent Elements</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td>Linear Bucket Sort</td>
-                            <td><a href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#06</td>
-                            <td class="td-name">Product of Array Except Self</td>
+                            <td class="td-id">#27</td>
+                            <td class="td-name">Two Sum II - Sorted Input</td>
                             <td class="td-diff" style="color: var(--medium-color);">Medium</td>
                             <td class="td-comp">\(O(N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Prefix/Suffix Accumulators</td>
-                            <td><a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Endpoint Target Convergence</td>
+                            <td><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#07</td>
-                            <td class="td-name">Valid Sudoku</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Coordinate Block Hashing</td>
-                            <td><a href="https://leetcode.com/problems/valid-sudoku/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#08</td>
-                            <td class="td-name">Longest Consecutive Sequence</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td>Set Boundary Expansion</td>
-                            <td><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#09</td>
-                            <td class="td-name">Set Matrix Zeroes</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(M \cdot N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>First Row/Col State Flagging</td>
-                            <td><a href="https://leetcode.com/problems/set-matrix-zeroes/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#10</td>
-                            <td class="td-name">Spiral Matrix</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(M \cdot N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Layer Boundary Traversal</td>
-                            <td><a href="https://leetcode.com/problems/spiral-matrix/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#11</td>
-                            <td class="td-name">Rotate Image</td>
+                            <td class="td-id">#28</td>
+                            <td class="td-name">3Sum</td>
                             <td class="td-diff" style="color: var(--medium-color);">Medium</td>
                             <td class="td-comp">\(O(N^2)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Transpose and Row Reversal</td>
-                            <td><a href="https://leetcode.com/problems/rotate-image/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Endpoint Pointer Convergence</td>
+                            <td><a href="https://leetcode.com/problems/3sum/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#12</td>
-                            <td class="td-name">Pascal's Triangle</td>
+                            <td class="td-id">#29</td>
+                            <td class="td-name">4Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^3)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Multi-Pointer Target Convergence</td>
+                            <td><a href="https://leetcode.com/problems/4sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#30</td>
+                            <td class="td-name">Container With Most Water</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Inward Pointer Contract</td>
+                            <td><a href="https://leetcode.com/problems/container-with-most-water/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#31</td>
+                            <td class="td-name">Trapping Rain Water</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dual Height Boundary Check</td>
+                            <td><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#32</td>
+                            <td class="td-name">Best Time to Buy/Sell Stock</td>
                             <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Scanning Minimum Cost Tracker</td>
+                            <td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#33</td>
+                            <td class="td-name">Longest Substring No Repeats</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(\min(N,M))\)</td>
+                            <td>Unique Character Window</td>
+                            <td><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#34</td>
+                            <td class="td-name">Longest Repeating Replacement</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Max Freq Threshold Window</td>
+                            <td><a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#35</td>
+                            <td class="td-name">Permutation in String</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Freq Match Window</td>
+                            <td><a href="https://leetcode.com/problems/permutation-in-string/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#36</td>
+                            <td class="td-name">Minimum Window Substring</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(K)\)</td>
+                            <td>Complement Target Window</td>
+                            <td><a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#37</td>
+                            <td class="td-name">Sliding Window Maximum</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(k)\)</td>
+                            <td>Monotonic Decreasing Deque</td>
+                            <td><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#38</td>
+                            <td class="td-name">Max Consecutive Ones III</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Permitted Bit Inversion Window</td>
+                            <td><a href="https://leetcode.com/problems/max-consecutive-ones-iii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#39</td>
+                            <td class="td-name">Minimum Size Subarray Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dynamic Window Convergence</td>
+                            <td><a href="https://leetcode.com/problems/minimum-size-subarray-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#40</td>
+                            <td class="td-name">Subarrays with K Different</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(k)\)</td>
+                            <td>At-Most Diff Calculation</td>
+                            <td><a href="https://leetcode.com/problems/subarrays-with-k-different-integers/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#41</td>
+                            <td class="td-name">Min Ops to Reduce X to Zero</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Max Complement Range Search</td>
+                            <td><a href="https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#42</td>
+                            <td class="td-name">Fruit Into Baskets</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Two-State Map Window</td>
+                            <td><a href="https://leetcode.com/problems/fruit-into-baskets/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#43</td>
+                            <td class="td-name">Remove Duplicates Sorted</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Slow/Fast Write Pointer</td>
+                            <td><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#44</td>
+                            <td class="td-name">Remove Duplicates Sorted II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Offset Write Pointer</td>
+                            <td><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#45</td>
+                            <td class="td-name">Minimum Window Subsequence</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(S \cdot T)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Backward Two-Pointer Alignment</td>
+                            <td><a href="https://leetcode.com/problems/minimum-window-subsequence/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#46</td>
+                            <td class="td-name">3Sum Closest</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
                             <td class="td-comp">\(O(N^2)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Dynamic Base Addition</td>
-                            <td><a href="https://leetcode.com/problems/pascals-triangle/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Minimized Range Convergence</td>
+                            <td><a href="https://leetcode.com/problems/3sum-closest/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#13</td>
-                            <td class="td-name">Next Permutation</td>
+                            <td class="td-id">#47</td>
+                            <td class="td-name">Bag of Tokens</td>
                             <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N \log N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Single-Pass Lex-Scan</td>
-                            <td><a href="https://leetcode.com/problems/next-permutation/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Double Edge Dynamic Value Trade</td>
+                            <td><a href="https://leetcode.com/problems/bag-of-tokens/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#14</td>
-                            <td class="td-name">Maximum Subarray</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Kadane's Local Maxima</td>
-                            <td><a href="https://leetcode.com/problems/maximum-subarray/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#15</td>
-                            <td class="td-name">Sort Colors</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Dutch Flag 3-Pointer Split</td>
-                            <td><a href="https://leetcode.com/problems/sort-colors/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#16</td>
-                            <td class="td-name">Majority Element</td>
+                            <td class="td-id">#48</td>
+                            <td class="td-name">Reverse String</td>
                             <td class="td-diff" style="color: var(--easy-color);">Easy</td>
                             <td class="td-comp">\(O(N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Boyer-Moore Voting</td>
-                            <td><a href="https://leetcode.com/problems/majority-element/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Inward Converging Swaps</td>
+                            <td><a href="https://leetcode.com/problems/reverse-string/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#17</td>
-                            <td class="td-name">Majority Element II</td>
+                            <td class="td-id">#49</td>
+                            <td class="td-name">Boats to Save People</td>
                             <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N \log N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Extended Candidate Voting</td>
-                            <td><a href="https://leetcode.com/problems/majority-element-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Boundary Weight Packing</td>
+                            <td><a href="https://leetcode.com/problems/boats-to-save-people/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                         <tr>
-                            <td class="td-id">#18</td>
-                            <td class="td-name">Rotate Array</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Mirror Section Reversal</td>
-                            <td><a href="https://leetcode.com/problems/rotate-array/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#19</td>
-                            <td class="td-name">Move Zeroes</td>
-                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Write-Index Pointer Scan</td>
-                            <td><a href="https://leetcode.com/problems/move-zeroes/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#20</td>
-                            <td class="td-name">Intersection of Two Arrays</td>
+                            <td class="td-id">#50</td>
+                            <td class="td-name">Backspace String Compare</td>
                             <td class="td-diff" style="color: var(--easy-color);">Easy</td>
                             <td class="td-comp">\(O(N+M)\)</td>
-                            <td class="td-comp">\(O(\min(N,M))\)</td>
-                            <td>Set Common Key Intersection</td>
-                            <td><a href="https://leetcode.com/problems/intersection-of-two-arrays/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#21</td>
-                            <td class="td-name">Find the Duplicate Number</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
                             <td class="td-comp">\(O(1)\)</td>
-                            <td>Floyd's Cycle Detection</td>
-                            <td><a href="https://leetcode.com/problems/find-the-duplicate-number/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#22</td>
-                            <td class="td-name">Find All Duplicates in Array</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Negative Value Flagging</td>
-                            <td><a href="https://leetcode.com/problems/find-all-duplicates-in-array/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#23</td>
-                            <td class="td-name">Subarray Sum Equals K</td>
-                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td>Prefix Sum Hash Mapping</td>
-                            <td><a href="https://leetcode.com/problems/subarray-sum-equals-k/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#24</td>
-                            <td class="td-name">Replace Elements Right Side</td>
-                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Reverse Direction Max Scan</td>
-                            <td><a href="https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/" target="_blank" class="link-btn">Execute →</a></td>
-                        </tr>
-                        <tr>
-                            <td class="td-id">#25</td>
-                            <td class="td-name">Is Subsequence</td>
-                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
-                            <td class="td-comp">\(O(N)\)</td>
-                            <td class="td-comp">\(O(1)\)</td>
-                            <td>Linear Two-Pointer Match</td>
-                            <td><a href="https://leetcode.com/problems/is-subsequence/" target="_blank" class="link-btn">Execute →</a></td>
+                            <td>Reverse Character Scan</td>
+                            <td><a href="https://leetcode.com/problems/backspace-string-compare/" target="_blank" class="link-btn">Execute →</a></td>
                         </tr>
                     </tbody>
                 </table>
