@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 3 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 3: Linked List Architectures</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. Singly vs. Doubly Linked Lists</h3>
+                <p>A Linked List isolates structural items across disjoint spaces in memory, maintaining operational sequence purely through pointer links. Singly linked entities map forward chains, whereas Doubly Linked items contain bidirectional pointer states:</p>
+                <div class="equation-box">
+                    $$\text{Singly Linked Node} = \{\text{Data}, \, \text{Next}\}$$
+                    $$\text{Doubly Linked Node} = \{\text{Prev}, \, \text{Data}, \, \text{Next}\}$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Boundary Allocation Inversions: <strong>O(1)</strong> (Fast pointer swaps at the node root).</li>
+                    <li>▪ Arbitrary Search Operations: <strong>O(N)</strong> (Requires structural traversing from the head address).</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. Structural Cycle Detection</h3>
+                <p>Validating whether an isolated list loops eternally without using external address registries is optimized via two continuous running pointers tracking at distinct speeds (Tortoise and Hare paradigm):</p>
+                <div class="equation-box">
+                    $$\text{Tortoise Step: } \text{pointer}_{\text{slow}} \leftarrow \text{pointer}_{\text{slow}}.\text{next}$$
+                    $$\text{Hare Step: } \text{pointer}_{\text{fast}} \leftarrow \text{pointer}_{\text{fast}}.\text{next}.\text{next}$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Complexity Guarantee: <strong>O(N) Time</strong> execution profile with strict <strong>O(1) Aux Space</strong> boundaries.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (15 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#51</td>
+                            <td class="td-name">Reverse Linked List</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Three-Pointer Reassignment</td>
+                            <td><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#52</td>
+                            <td class="td-name">Merge Two Sorted Lists</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N+M)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dummy Node Entry Insertion</td>
+                            <td><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#53</td>
+                            <td class="td-name">Reorder List</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Fast/Slow Bisect & Reverse</td>
+                            <td><a href="https://leetcode.com/problems/reorder-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#54</td>
+                            <td class="td-name">Remove Nth Node From End</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Sliding Offset Pointers</td>
+                            <td><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#55</td>
+                            <td class="td-name">Copy List with Random Pointer</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Node Interweaving Copy</td>
+                            <td><a href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#56</td>
+                            <td class="td-name">Add Two Numbers</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(\max(N,M))\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Carry-Driven Arithmetic</td>
+                            <td><a href="https://leetcode.com/problems/add-two-numbers/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#57</td>
+                            <td class="td-name">Linked List Cycle</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Tortoise & Hare Cycle Match</td>
+                            <td><a href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#58</td>
+                            <td class="td-name">Linked List Cycle II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Phase-2 Intersection Reset</td>
+                            <td><a href="https://leetcode.com/problems/linked-list-cycle-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#59</td>
+                            <td class="td-name">LRU Cache</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(C)\)</td>
+                            <td>Hash Map Linked to DLL</td>
+                            <td><a href="https://leetcode.com/problems/lru-cache/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#60</td>
+                            <td class="td-name">LFU Cache</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(C)\)</td>
+                            <td>Frequency Segment Cache</td>
+                            <td><a href="https://leetcode.com/problems/lfu-cache/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#61</td>
+                            <td class="td-name">Merge K Sorted Lists</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N \log K)\)</td>
+                            <td class="td-comp">\(O(K)\)</td>
+                            <td>Heap Min-Element Merge</td>
+                            <td><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#62</td>
+                            <td class="td-name">Reverse Nodes in K-Group</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Segment Boundary Reassignment</td>
+                            <td><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#63</td>
+                            <td class="td-name">Palindrome Linked List</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Bisect, Invert and Sequential Check</td>
+                            <td><a href="https://leetcode.com/problems/palindrome-linked-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#64</td>
+                            <td class="td-name">Intersection of Two Lists</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N+M)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Path Equalization Swap</td>
+                            <td><a href="https://leetcode.com/problems/intersection-of-two-lists/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#65</td>
+                            <td class="td-name">Flatten Multilevel Doubly List</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Stack-Driven Connection</td>
+                            <td><a href="https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // THE ARCHITECTURE</title>
+    
+    <!-- Heavy Bold Sans-Serif & Technical Monospace Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY TRANSPARENT OVERLAY NAV --- */
+        nav.genesis-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 3rem;
+            background: linear-gradient(180deg, rgba(13, 13, 13, 0.7) 0%, rgba(13, 13, 13, 0) 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .nav-menu a {
+            color: var(--text-white);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-red);
+        }
+
+        /* --- UNBOXED FULL-WIDTH IMMERSIVE HERO VIEWPORT --- */
+        .hero-viewport-extended {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            height: 600px;
+            background: linear-gradient(180deg, rgba(13, 13, 13, 0.2) 0%, rgba(13, 13, 13, 0.8) 75%, var(--bg-black) 100%), 
+                        url('./image1.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-viewport-extended h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .hero-viewport-extended h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--text-white);
+            text-transform: uppercase;
+            opacity: 0.9;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        /* --- CONTENT WRAPPER ARCHITECTURE --- */
+        .content-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .manifesto-block {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #f2f2f2;
+            margin-bottom: 6rem;
+        }
+
+        /* --- TECHNICAL CONCEPT CARDS --- */
+        .visual-knowledge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 6rem;
+            align-items: center;
+        }
+
+        .visual-card {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 16px;
+            padding: 2.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .visual-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .visual-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .placeholder-image-embed {
+            width: 100%;
+            height: 240px;
+            border-radius: 12px;
+            border: 1px solid var(--border-muted);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* --- RUNNING HORIZONTAL MARQUEE --- */
+        .ticker-wrap {
+            width: 100vw;
+            background-color: var(--surface-dark);
+            border-top: 1px solid var(--border-muted);
+            border-bottom: 1px solid var(--border-muted);
+            padding: 1.2rem 0;
+            overflow: hidden;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            margin-bottom: 6rem;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+
+        .ticker span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            padding: 0 2rem;
+        }
+
+        .ticker span::after {
+            content: '▪';
+            color: var(--accent-red);
+            margin-left: 4rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* --- THE MODULE NAVIGATION MATRIX --- */
+        .directory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .directory-link-card {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-decoration: none;
+            color: var(--text-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .directory-link-card:hover {
+            border-color: var(--text-white);
+            transform: translateY(-2px);
+        }
+
+        .card-left-info .unit-num {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-left-info h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .arrow-icon {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .directory-link-card:hover .arrow-icon {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 900px) {
+            .hero-viewport-extended h1 { font-size: 3.5rem; }
+            .hero-viewport-extended h2 { font-size: 1.2rem; }
+            .visual-knowledge-grid { grid-template-columns: 1fr; }
+            .directory-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY NAV SYSTEM -->
+    <nav class="genesis-nav">
+        <div class="nav-logo">PREEOM'S DSA®</div>
+        <div class="nav-menu">
+            <a href="index.html">Architecture Home</a>
+            <a href="#directory">Modules Directory</a>
+        </div>
+    </nav>
+
+    <!-- FULL-WIDTH EXTENDED IMMERSIVE CANVAS -->
+    <main class="hero-viewport-extended">
+        <h1>PREEOM'S DSA®</h1>
+        <h2>Big o.</h2>
+    </main>
+
+    <!-- ARCHITECTURE CONTENT CANVAS -->
+    <section class="content-container">
+        
+        <div class="manifesto-block">
+            I will master and engineer everything from basic arrays to complex multi-dimensional graphs, with mathematical rigor you can trust. We work through structural patterns to deliver absolute code optimization in an efficient manner.
+        </div>
+
+        <!-- HIGH-QUALITY DATA VISUALIZATIONS -->
+        <div class="visual-knowledge-grid">
+            <div class="visual-card">
+                <h3>Linear Materializations</h3>
+                <p>Linear Data Structures construct continuous paths in memory. Elements track sequentially from beginning to end, optimizing lookups via predictable indexing loops.</p>
+                <div class="placeholder-image-embed" style="background-image: url('./image1.png');">
+                    // LINEAR_TRAVERSAL_MATRIX
+                </div>
+            </div>
+            <div class="visual-card">
+                <h3>Hierarchical Topologies</h3>
+                <p>Non-linear architectures fragment strict sequence paths. Trees, graph spaces, and prefix paths branch variables out into distinct nodes to resolve interconnected operational mappings.</p>
+                <div class="placeholder-image-embed" style="background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80');">
+                    // HIERARCHICAL_NODE_TOPOLOGY
+                </div>
+            </div>
+        </div>
+
+        <!-- MARQUEE ENGINE -->
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span>Arrays & Hashing</span>
+                <span>Two Pointers</span>
+                <span>Linked Lists</span>
+                <span>Monotonic Stacks</span>
+                <span>Binary Search</span>
+                <span>Hierarchical Trees</span>
+                <span>Heaps & Priority Queues</span>
+                <span>Advanced Graph Algorithms</span>
+                <span>Dynamic Programming</span>
+            </div>
+        </div>
+
+        <!-- TARGET LINK MATRIX DIRECTORY -->
+        <div class="directory-section" id="directory">
+            <h2>The Curated Blueprint Archive</h2>
+            <div class="directory-grid">
+                
+                <a href="module1.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 01</div>
+                        <h4>Arrays, Hashing, & Matrices</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module2.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 02</div>
+                        <h4>Two Pointers & Sliding Windows</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module3.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 03</div>
+                        <h4>Linked List Architectures</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module4.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 04</div>
+                        <h4>Stacks, Queues, & Monotonic Structures</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module5.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 05</div>
+                        <h4>Binary Search & Spaces</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module6.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 06</div>
+                        <h4>Hierarchical Search Trees</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module7.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 07</div>
+                        <h4>Heaps & Priority Queues</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module8.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 08</div>
+                        <h4>Recursion Combinatorics</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module9.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 09</div>
+                        <h4>Advanced Graph Connection</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module10.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 10</div>
+                        <h4>Dynamic State Transitions</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module11.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 11</div>
+                        <h4>Greedy Schedulers & Geometry</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+                <a href="module12.html" class="directory-link-card">
+                    <div class="card-left-info">
+                        <div class="unit-num">Unit System // 12</div>
+                        <h4>Tries, Math & Bitwise Logic</h4>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+</body>
+</html>

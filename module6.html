@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 6 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 6: Hierarchical Trees & Search Trees</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. Hierarchical Branching Schemes</h3>
+                <p>A Binary Tree represents a non-linear network pattern tracking child dependencies. Each node stores data alongside isolated pointers mapping out left and right structures. Under ideal balance invariants, maximum bounds shrink efficiently to logarithmic domains:</p>
+                <div class="equation-box">
+                    $$\text{Balanced Height: } H = \lfloor\log_2 N\rfloor$$
+                    $$\text{Skewed Height Performance Degradation: } H = O(N)$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Balanced Traversals: <strong>O(log N) Time</strong> runtime steps for search assertions.</li>
+                    <li>▪ Space Bounds: <strong>O(H)</strong> space allocation to track active frame bounds in call stacks.</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. Search Tree Restrictions (BST Ordering)</h3>
+                <p>Binary Search Trees maintain a strict logical sorted property across all nodes to accelerate lookup speeds. For any specific root item \( X \), values throughout the left subtree reside below \( X \), while values throughout the right subtree reside strictly above it:</p>
+                <div class="equation-box">
+                    $$\forall L \in \text{LeftSubtree}(X), \, \text{Val}(L) < \text{Val}(X) \quad \land \quad \forall R \in \text{RightSubtree}(X), \, \text{Val}(R) > \text{Val}(X)$$
+                </div>
+                <p>Traversing this hierarchy using an <strong>In-Order Model</strong> (\( \text{Left} \rightarrow \text{Root} \rightarrow \text{Right} \)) guarantees an output sorted in strict ascending order.</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (30 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#96</td>
+                            <td class="td-name">Invert Binary Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Recursive Child Pointer Swap</td>
+                            <td><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#97</td>
+                            <td class="td-name">Maximum Depth of Binary Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Bottom-Up Maximum Depth</td>
+                            <td><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#98</td>
+                            <td class="td-name">Diameter of Binary Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Integrated Path Depth Check</td>
+                            <td><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#99</td>
+                            <td class="td-name">Balanced Binary Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Height Balance Verification</td>
+                            <td><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#100</td>
+                            <td class="td-name">Same Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Simultaneous Pre-Order Scan</td>
+                            <td><a href="https://leetcode.com/problems/same-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#101</td>
+                            <td class="td-name">Subtree of Another Tree</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N+M)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Nested Equivalence DFS</td>
+                            <td><a href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#102</td>
+                            <td class="td-name">Lowest Common Ancestor - BST</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Binary Range Splitting</td>
+                            <td><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#103</td>
+                            <td class="td-name">Lowest Common Ancestor - BT</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>DFS Post-Order Flag Tracking</td>
+                            <td><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#104</td>
+                            <td class="td-name">Tree Level Order Traversal</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(W)\)</td>
+                            <td>Queue-Based Level BFS</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#105</td>
+                            <td class="td-name">Binary Tree Right Side View</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Right-to-Left Pre-Order</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#106</td>
+                            <td class="td-name">Count Good Nodes in BT</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Ancestor Max Value Passing</td>
+                            <td><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#107</td>
+                            <td class="td-name">Validate Binary Search Tree</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Dynamic Range Boundary DFS</td>
+                            <td><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#108</td>
+                            <td class="td-name">Kth Smallest Element in BST</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>In-Order Traversal Count</td>
+                            <td><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#109</td>
+                            <td class="td-name">Construct Tree - Pre/In-Order</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>In-Order Segment Splitting</td>
+                            <td><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#110</td>
+                            <td class="td-name">Construct Tree - In/Post-Order</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Post-Order Segment Splitting</td>
+                            <td><a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#111</td>
+                            <td class="td-name">Binary Tree Max Path Sum</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Integrated Maximum Tracker</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#112</td>
+                            <td class="td-name">Serialize/Deserialize Tree</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Token Pre-Order Parsing</td>
+                            <td><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#113</td>
+                            <td class="td-name">Flatten Tree to Linked List</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Post-Order Pointer Linkage</td>
+                            <td><a href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#114</td>
+                            <td class="td-name">Path Sum</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Target Reduction Traversal</td>
+                            <td><a href="https://leetcode.com/problems/path-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#115</td>
+                            <td class="td-name">Path Sum II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>DFS Backtracking Path Copy</td>
+                            <td><a href="https://leetcode.com/problems/path-sum-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#116</td>
+                            <td class="td-name">Path Sum III</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Running Prefix Sum Map</td>
+                            <td><a href="https://leetcode.com/problems/path-sum-iii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#117</td>
+                            <td class="td-name">Sum Root to Leaf Numbers</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Digital Bit-Shift DFS</td>
+                            <td><a href="https://leetcode.com/problems/sum-root-to-leaf-numbers/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#118</td>
+                            <td class="td-name">Populate Next Right Pointers</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Adjacent Node Connections</td>
+                            <td><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#119</td>
+                            <td class="td-name">Populate Next Right Pointers II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dummy Level-Edge Connections</td>
+                            <td><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#120</td>
+                            <td class="td-name">Zigzag Level Order Traversal</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(W)\)</td>
+                            <td>Deque Toggle Direction BFS</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#121</td>
+                            <td class="td-name">Binary Tree Inorder Traversal</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Stack Iterative DFS</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#122</td>
+                            <td class="td-name">Binary Tree Preorder Traversal</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Stack Iterative DFS</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-preorder-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#123</td>
+                            <td class="td-name">Binary Tree Postorder Traversal</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Stack Iterative DFS</td>
+                            <td><a href="https://leetcode.com/problems/binary-tree-postorder-traversal/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#124</td>
+                            <td class="td-name">All Nodes Distance K in Tree</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Parent-Mapped Graph BFS</td>
+                            <td><a href="https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#125</td>
+                            <td class="td-name">Convert Sorted Array to BST</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(\log N)\)</td>
+                            <td>Range Bisect Tree Builder</td>
+                            <td><a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

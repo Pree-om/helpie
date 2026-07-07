@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 10 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 10: Dynamic Programming & State Transitions</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. Memoization vs. Tabulation Environments</h3>
+                <p>Dynamic Programming (DP) optimizes complex multi-branch pathways by identifying and breaking tasks into overlapping subproblems. Top-down models solve problems recursively, using an allocation table cache to pull precomputed results instantly in \(O(1)\) time. Bottom-up configurations completely eliminate recursive call stack frames by building tables chronologically from base cases up to the target state.</p>
+                <div class="equation-box">
+                    $$\text{Memoization (Top-Down)} \implies \text{Recursion Depth} + \text{State Cache Lookups}$$
+                    $$\text{Tabulation (Bottom-Up)} \implies \text{Iterative Table In-Place Transformations}$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Core Time Advantage: Reduces exponential algorithmic branching curves (\(O(2^N)\)) down to strict polynomials (\(O(N)\) or \(O(M \cdot N)\)).</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. String Sequence Matrix Transitions</h3>
+                <p>Evaluating optimal edit paths or sequence alignments between strings tracks character indices using explicit matrix tracking boundaries. The Levenshtein edit distance rule isolates transitions by matching state coordinates continuously using the minimum operations variant:</p>
+                <div class="equation-box">
+                    $$DP[i][j] = \begin{cases} 
+                      DP[i-1][j-1] & \text{if } S_1[i] == S_2[j] \\
+                      1 + \min(DP[i-1][j], \, DP[i][j-1], \, DP[i-1][j-1]) & \text{if } S_1[i] \neq S_2[j] 
+                   \end{cases}$$
+                </div>
+                <p>Where the compared parameters evaluate <strong>Deletion</strong>, <strong>Insertion</strong>, and <strong>Substitution</strong> respectively.</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (30 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#181</td>
+                            <td class="td-name">Climbing Stairs</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>1D Staircase Fibonacci Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#182</td>
+                            <td class="td-name">Min Cost Climbing Stairs</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Accumulative Min-Cost Step Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/min-cost-climbing-stairs/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#183</td>
+                            <td class="td-name">House Robber</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Decoupled House Selection Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/house-robber/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#184</td>
+                            <td class="td-name">House Robber II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Circular Range Selection Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/house-robber-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#185</td>
+                            <td class="td-name">Longest Palindromic Substring</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Center Expansion Symmetry Search</td>
+                            <td><a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#186</td>
+                            <td class="td-name">Palindromic Substrings</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Symmetric Center Count Expansion</td>
+                            <td><a href="https://leetcode.com/problems/palindromic-substrings/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#187</td>
+                            <td class="td-name">Decode Ways</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Single/Double Digit Validation Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/decode-ways/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#188</td>
+                            <td class="td-name">Coin Change</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot C)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Min Coins Knapsack Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/coin-change/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#189</td>
+                            <td class="td-name">Maximum Product Subarray</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dual Min/Max Dynamic Boundaries</td>
+                            <td><a href="https://leetcode.com/problems/maximum-product-subarray/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#190</td>
+                            <td class="td-name">Word Break</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Word Segment Suffix Match Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/word-break/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#191</td>
+                            <td class="td-name">Longest Increasing Subsequence</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \log N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Dynamic Binary Search Patience Sort</td>
+                            <td><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#192</td>
+                            <td class="td-name">Partition Equal Subset Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot S)\)</td>
+                            <td class="td-comp">\(O(S)\)</td>
+                            <td>Subset Sum Knapsack Boolean Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/partition-equal-subset-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#193</td>
+                            <td class="td-name">Unique Paths</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Combinatorial Grid Path Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/unique-paths/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#194</td>
+                            <td class="td-name">Unique Paths II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Obstacle-Blocked Grid Path Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#195</td>
+                            <td class="td-name">Longest Common Subsequence</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(\min(M,N))\)</td>
+                            <td>2D String Comparison Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#196</td>
+                            <td class="td-name">Best Time to Buy/Sell Stock with Cooldown</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>State Machine Buy/Sell Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#197</td>
+                            <td class="td-name">Coin Change II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot C)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Combinatorial Coin Combinations Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/coin-change-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#198</td>
+                            <td class="td-name">Target Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot S)\)</td>
+                            <td class="td-comp">\(O(S)\)</td>
+                            <td>Dual Array Sign Partition Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/target-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#199</td>
+                            <td class="td-name">Interleaving String</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(\min(M,N))\)</td>
+                            <td>Character Segment Match Verification</td>
+                            <td><a href="https://leetcode.com/problems/interleaving-string/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#200</td>
+                            <td class="td-name">Edit Distance</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(\min(M,N))\)</td>
+                            <td>Levenshtein Operations Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/edit-distance/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#201</td>
+                            <td class="td-name">Distinct Subsequences</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Pattern Suffix Matching Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/distinct-subsequences/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#202</td>
+                            <td class="td-name">Burst Balloons</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N^3)\)</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td>Interval Segment Matrix Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/burst-balloons/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#203</td>
+                            <td class="td-name">Regular Expression Matching</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Wildcard State Pattern Verification</td>
+                            <td><a href="https://leetcode.com/problems/regular-expression-matching/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#204</td>
+                            <td class="td-name">Minimum Path Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Minimum Path Grid Distance Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/minimum-path-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#205</td>
+                            <td class="td-name">Maximal Square</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Dynamic Square Corner Min-Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/maximal-square/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#206</td>
+                            <td class="td-name">Find Length of Repeated Subarray</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(\min(M,N))\)</td>
+                            <td>Common Suffix Matrix Match Tabulation</td>
+                            <td><a href="https://leetcode.com/problems/maximum-length-of-repeated-subarray/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#207</td>
+                            <td class="td-name">Combination Sum IV</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot T)\)</td>
+                            <td class="td-comp">\(O(T)\)</td>
+                            <td>Target Ordered Path Combinations</td>
+                            <td><a href="https://leetcode.com/problems/combination-sum-iv/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#208</td>
+                            <td class="td-name">House Robber III</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(H)\)</td>
+                            <td>Binary Tree Node Selection DFS</td>
+                            <td><a href="https://leetcode.com/problems/house-robber-iii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#209</td>
+                            <td class="td-name">Maximal Rectangle</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Histogram Monotonic Column Stack</td>
+                            <td><a href="https://leetcode.com/problems/maximal-rectangle/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#210</td>
+                            <td class="td-name">K-Concatenation Maximum Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Replicated Segment Kadane Calculation</td>
+                            <td><a href="https://leetcode.com/problems/k-concatenation-maximum-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 9 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 9: Advanced Graph Algorithms & Connectivity</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. Structural Topologies & Traversal Frontiers</h3>
+                <p>Graphs map structural networks using nodes and edges without child constraints, accommodating directional loops and recursive cyclic pathways. Keeping track of visited states during depth-first (DFS) or breadth-first (BFS) searches is essential to prevent infinite evaluation loops.</p>
+                <div class="equation-box">
+                    $$\text{Graph Definition: } G = (V, E)$$
+                    $$\text{Adjacency Space Footprint: } O(|V| + |E|)$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Traversal Complexity Bounds: <strong>O(|V| + |E|) Time</strong> under standard list structures.</li>
+                    <li>▪ Frontier Memory Footprint: <strong>O(|V|) Space</strong> to track search queues or recursion stack frames.</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. Shortest Path Operations & Union-Find Sets</h3>
+                <p>Finding optimal paths across weighted environments uses a greedy Priority Queue approach (Dijkstra's rule) to track minimum edge configurations. Connectivity tracking across separate sets optimizes down to near-constant lookups via tree flattening (Path Compression):</p>
+                <div class="equation-box">
+                    $$\text{Dijkstra Execution Cost: } O((|V| + |E|) \log |V|)$$
+                    $$\text{Path-Compressed Find Rule: } O(\alpha(|V|)) \text{ Amortized Time}$$
+                </div>
+                <p>The variable \( \alpha \) represents the Inverse Ackermann function, which grows so slowly it acts as a constant (\( \le 4 \)) in physical system architectures.</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (25 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#156</td>
+                            <td class="td-name">Number of Islands</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Coordinate Grid DFS/BFS</td>
+                            <td><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#157</td>
+                            <td class="td-name">Clone Graph</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Node Reference Copy DFS</td>
+                            <td><a href="https://leetcode.com/problems/clone-graph/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#158</td>
+                            <td class="td-name">Max Area of Island</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Area Accumulator Grid DFS</td>
+                            <td><a href="https://leetcode.com/problems/max-area-of-island/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#159</td>
+                            <td class="td-name">Pacific Atlantic Water Flow</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M + N)\)</td>
+                            <td>Boundary Reverse Flow BFS</td>
+                            <td><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#160</td>
+                            <td class="td-name">Surrounded Regions</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Border Invalidation Grid DFS</td>
+                            <td><a href="https://leetcode.com/problems/surrounded-regions/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#161</td>
+                            <td class="td-name">Rotting Oranges</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Multi-Source BFS Decay Loop</td>
+                            <td><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#162</td>
+                            <td class="td-name">Walls and Gates</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M + N)\)</td>
+                            <td>Multi-Source Distance BFS</td>
+                            <td><a href="https://leetcode.com/problems/walls-and-gates/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#163</td>
+                            <td class="td-name">Course Schedule</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Topological Sort Cycle Detection</td>
+                            <td><a href="https://leetcode.com/problems/course-schedule/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#164</td>
+                            <td class="td-name">Course Schedule II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Kahn's Topological Output BFS</td>
+                            <td><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#165</td>
+                            <td class="td-name">Redundant Connection</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V \cdot \alpha(V))\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Path-Compressed Union-Find</td>
+                            <td><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#166</td>
+                            <td class="td-name">Number of Connected Components</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V + E \cdot \alpha(V))\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Path-Compressed Union-Find Count</td>
+                            <td><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#167</td>
+                            <td class="td-name">Graph Valid Tree</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Union-Find Cycle Match</td>
+                            <td><a href="https://leetcode.com/problems/graph-valid-tree/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#168</td>
+                            <td class="td-name">Word Ladder</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M^2 \cdot N)\)</td>
+                            <td class="td-comp">\(O(M^2 \cdot N)\)</td>
+                            <td>Transform Match BFS Search</td>
+                            <td><a href="https://leetcode.com/problems/word-ladder/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#169</td>
+                            <td class="td-name">Min Cost to Connect Points</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(E \log V)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Prim's Minimum Spanning Tree</td>
+                            <td><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#170</td>
+                            <td class="td-name">Network Delay Time</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O((V+E) \log V)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Dijkstra's Shortest Path</td>
+                            <td><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#171</td>
+                            <td class="td-name">Swim in Rising Water</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N^2 \log N)\)</td>
+                            <td class="td-comp">\(O(N^2)\)</td>
+                            <td>Priority Queue Dijkstra Grid</td>
+                            <td><a href="https://leetcode.com/problems/swim-in-rising-water/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#172</td>
+                            <td class="td-name">Alien Dictionary</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Directed Char Topological Sort</td>
+                            <td><a href="https://leetcode.com/problems/alien-dictionary/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#173</td>
+                            <td class="td-name">Cheapest Flights - K Stops</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(K \cdot E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Bellman-Ford Range Iteration</td>
+                            <td><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#174</td>
+                            <td class="td-name">Is Graph Bipartite?</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Vertex Two-Coloring BFS/DFS</td>
+                            <td><a href="https://leetcode.com/problems/is-graph-bipartite/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#175</td>
+                            <td class="td-name">Accounts Merge</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \log N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Email Vertex Union-Find</td>
+                            <td><a href="https://leetcode.com/problems/accounts-merge/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#176</td>
+                            <td class="td-name">Word Ladder II</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(V+E+W)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Queue Backtrack BFS & DFS</td>
+                            <td><a href="https://leetcode.com/problems/word-ladder-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#177</td>
+                            <td class="td-name">Critical Connections</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td class="td-comp">\(O(V)\)</td>
+                            <td>Tarjan's Low-Link DFS Bridge</td>
+                            <td><a href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#178</td>
+                            <td class="td-name">Shortest Path Obstacles</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N \cdot K)\)</td>
+                            <td class="td-comp">\(O(M \cdot N \cdot K)\)</td>
+                            <td>Obstacle Tracked 3D BFS</td>
+                            <td><a href="https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#179</td>
+                            <td class="td-name">Longest Increasing Path Matrix</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td class="td-comp">\(O(M \cdot N)\)</td>
+                            <td>Memoized Edge Direction DFS</td>
+                            <td><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#180</td>
+                            <td class="td-name">Reconstruct Itinerary</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(E \log E)\)</td>
+                            <td class="td-comp">\(O(V+E)\)</td>
+                            <td>Hierholzer's Post-Order Eulerian</td>
+                            <td><a href="https://leetcode.com/problems/reconstruct-itinerary/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

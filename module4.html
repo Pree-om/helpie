@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 4 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 4: Stacks, Queues, & Monotonic Structures</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. Restricted Linear Structures (LIFO / FIFO)</h3>
+                <p>Stacks and Queues operate on explicit boundary-limited access patterns. Unlike sequential arrays that permit arbitrary indexing across any continuous location, these operational types govern modifications through rigid entry and exit protocols:</p>
+                <div class="equation-box">
+                    $$\text{Stack (Last-In, First-Out): } \text{Access} \implies \text{Top Element Only}$$
+                    $$\text{Queue (First-In, First-Out): } \text{Insertion} \implies \text{Rear}, \quad \text{Removal} \implies \text{Front}$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Core Execution Bounds: <strong>O(1) Amortized Time</strong> for structural push, pop, enqueue, and dequeue actions.</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. Monotonic Allocation Frameworks</h3>
+                <p>Monotonic structural spaces process linear sequence tracks by keeping elements inside the collection strictly ordered (either sorted increasing or decreasing). When analyzing an element \( x \), existing records that violate the strict order property are continuously evicted before \( x \) is committed:</p>
+                <div class="equation-box">
+                    $$\text{While } (\neg\text{stack.empty}() \land \text{stack.top}() \le x) \implies \text{stack.pop}()$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Operational Advantage: Reduces structural lookups for nearest smaller or larger neighbors across an array from quadratic complexity down to a optimal <strong>O(N) Time</strong> sweep.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (15 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#66</td>
+                            <td class="td-name">Valid Parentheses</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Stack Matching Verification</td>
+                            <td><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#67</td>
+                            <td class="td-name">Min Stack</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Minima Tracking Shadow Stack</td>
+                            <td><a href="https://leetcode.com/problems/min-stack/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#68</td>
+                            <td class="td-name">Evaluate Reverse Polish</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Stack-Based Operand Parser</td>
+                            <td><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#69</td>
+                            <td class="td-name">Generate Parentheses</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(4^N / \sqrt{N})\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Stack-Verified Backtracking</td>
+                            <td><a href="https://leetcode.com/problems/generate-parentheses/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#70</td>
+                            <td class="td-name">Daily Temperatures</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Monotonic Decreasing Stack</td>
+                            <td><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#71</td>
+                            <td class="td-name">Car Fleet</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \log N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Position Sorted Time Queue</td>
+                            <td><a href="https://leetcode.com/problems/car-fleet/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#72</td>
+                            <td class="td-name">Largest Rectangle Histogram</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Monotonic Increasing Stack</td>
+                            <td><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#73</td>
+                            <td class="td-name">Implement Queue using Stacks</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Dual Stack Amortized Swap</td>
+                            <td><a href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#74</td>
+                            <td class="td-name">Implement Stack using Queues</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Single Queue Front Rotation</td>
+                            <td><a href="https://leetcode.com/problems/implement-stack-using-queues/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#75</td>
+                            <td class="td-name">Next Greater Element I</td>
+                            <td class="td-diff" style="color: var(--easy-color);">Easy</td>
+                            <td class="td-comp">\(O(N+M)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Monotonic Stack Registry</td>
+                            <td><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#76</td>
+                            <td class="td-name">Next Greater Element II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Circular Monotonic Stack Scan</td>
+                            <td><a href="https://leetcode.com/problems/next-greater-element-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#77</td>
+                            <td class="td-name">Online Stock Span</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Weight-Bundled Monotonic Stack</td>
+                            <td><a href="https://leetcode.com/problems/online-stock-span/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#78</td>
+                            <td class="td-name">Basic Calculator</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Sign/Bracket Priority Stack</td>
+                            <td><a href="https://leetcode.com/problems/basic-calculator/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#79</td>
+                            <td class="td-name">Basic Calculator II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Precedence Evaluation Stack</td>
+                            <td><a href="https://leetcode.com/problems/basic-calculator-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#80</td>
+                            <td class="td-name">Online Majority Element</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(\log N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Segment Trees with Voting Stack</td>
+                            <td><a href="https://leetcode.com/problems/online-majority-element-in-subarray/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

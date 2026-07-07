@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREEOM'S DSA // MODULE 8 ARCHIVE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        :root {
+            --bg-black: #0d0d0d;
+            --surface-dark: #141414;
+            --accent-red: #ff2a2a;
+            --text-white: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-muted: #262626;
+            
+            --easy-color: #008f55;
+            --medium-color: #dd7a00;
+            --hard-color: #cc0029;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+        }
+
+        .workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION RETURN BAR --- */
+        a.back-link {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        a.back-link:hover {
+            color: var(--text-white);
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- THEORETICAL ENCYCLOPEDIA LAYOUT --- */
+        .theory-section {
+            margin-bottom: 4rem;
+        }
+
+        .theory-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .theory-block {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .theory-block h3 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .theory-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .equation-box {
+            background: #090909;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px dashed var(--border-muted);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        ul.bounds-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        ul.bounds-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bounds-list strong {
+            color: var(--text-white);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ARCHIVAL REGISTRY DATA GRID --- */
+        .table-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-muted);
+            border-radius: 12px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        th {
+            background-color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #191919;
+        }
+
+        .td-id { font-family: 'Fira Code', monospace; color: var(--text-muted); width: 70px; }
+        .td-name { font-weight: 700; color: var(--text-white); }
+        .td-diff { width: 120px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+        .td-comp { font-family: 'Fira Code', monospace; width: 160px; }
+        
+        .link-btn {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 2rem 1rem; }
+            h1 { font-size: 2rem; }
+            .theory-block { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-wrapper">
+        <a href="index.html" class="back-link">← RETURN TO CORE ARCHITECTURE</a>
+
+        <h1>Module 8: Recursion & Backtracking Combinatorics</h1>
+        <div class="subtitle">Verified Curated Encyclopedic Reference Archive Registry.</div>
+
+        <section class="theory-section">
+            <h2>Core Theoretical Knowledge</h2>
+
+            <div class="theory-block">
+                <h3>I. State-Space Trees & Pruning Invariants</h3>
+                <p>Backtracking incrementally builds partial solutions inside a distributed search environment and cuts branches ("backtracks") immediately when verification checks fail. This recursive process maps paths through a virtual State-Space Tree framework.</p>
+                <p>When tracking sets containing duplicate values, sorting the collection enables immediate pruning loops to skip identical adjacent options during horizontal tree iterations:</p>
+                <div class="equation-box">
+                    $$\text{If } (i > \text{start} \land A[i] == A[i-1]) \implies \text{Skip Redundant Branch}$$
+                </div>
+                <ul class="bounds-list">
+                    <li>▪ Subsets Bounds: <strong>O(2^N)</strong> execution profiles based on binary inclusion selections.</li>
+                    <li>▪ Permutations Bounds: <strong>O(N!)</strong> scale factor growth configurations.</li>
+                </ul>
+            </div>
+
+            <div class="theory-block">
+                <h3>II. The Backtracking Lifecycle</h3>
+                <p>Every proper recursive exploration node enforces a systematic three-stage execution flow to accurately mutate state fields throughout deep linear stack traversals:</p>
+                <div class="equation-box">
+                    $$\text{1. Push State (Choose)} \longrightarrow \text{2. Recurse (Explore)} \longrightarrow \text{3. Pop State (Backtrack)}$$
+                </div>
+                <p>Unwinding mutations ensures variables return to their exact original states as the execution trace moves back up structural branches.</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h2>Archival Registry Table (15 Elements)</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="td-id">Index</th>
+                            <th>Algorithmic Axiom (Problem Name)</th>
+                            <th class="td-diff">Classification</th>
+                            <th class="td-comp">Time Guarantee</th>
+                            <th class="td-comp">Space Bound</th>
+                            <th>Primary Algorithmic Mechanism</th>
+                            <th>Sandbox Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-id">#141</td>
+                            <td class="td-name">Subsets</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot 2^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Choice Tracking DFS</td>
+                            <td><a href="https://leetcode.com/problems/subsets/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#142</td>
+                            <td class="td-name">Combination Sum</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N^{T/M})\)</td>
+                            <td class="td-comp">\(O(T/M)\)</td>
+                            <td>Multi-Entry Search DFS</td>
+                            <td><a href="https://leetcode.com/problems/combination-sum/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#143</td>
+                            <td class="td-name">Permutations</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot N!)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Index Swapping DFS</td>
+                            <td><a href="https://leetcode.com/problems/permutations/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#144</td>
+                            <td class="td-name">Subsets II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot 2^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Duplicate Selection Skip</td>
+                            <td><a href="https://leetcode.com/problems/subsets-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#145</td>
+                            <td class="td-name">Combination Sum II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot 2^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Sorted Index Duplicate Skip</td>
+                            <td><a href="https://leetcode.com/problems/combination-sum-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#146</td>
+                            <td class="td-name">Word Search</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(M \cdot N \cdot 4^L)\)</td>
+                            <td class="td-comp">\(O(L)\)</td>
+                            <td>In-Place Grid DFS Flagging</td>
+                            <td><a href="https://leetcode.com/problems/word-search/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#147</td>
+                            <td class="td-name">Palindrome Partitioning</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot 2^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Boundary Palindrome DFS</td>
+                            <td><a href="https://leetcode.com/problems/palindrome-partitioning/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#148</td>
+                            <td class="td-name">Letter Combinations</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(4^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Combinatorial Key Map DFS</td>
+                            <td><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#149</td>
+                            <td class="td-name">N-Queens</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N!)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Diagonal Collision DFS</td>
+                            <td><a href="https://leetcode.com/problems/n-queens/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#150</td>
+                            <td class="td-name">N-Queens II</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(N!)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Pruned Constraint Bitmasking</td>
+                            <td><a href="https://leetcode.com/problems/n-queens-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#151</td>
+                            <td class="td-name">Sudoku Solver</td>
+                            <td class="td-diff" style="color: var(--hard-color);">Hard</td>
+                            <td class="td-comp">\(O(9^M)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Dynamic Constraint Grid DFS</td>
+                            <td><a href="https://leetcode.com/problems/sudoku-solver/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#152</td>
+                            <td class="td-name">Restore IP Addresses</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td class="td-comp">\(O(1)\)</td>
+                            <td>Three-Split Constraint Parse</td>
+                            <td><a href="https://leetcode.com/problems/restore-ip-addresses/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#153</td>
+                            <td class="td-name">Combinations</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(K \cdot C(N,K))\)</td>
+                            <td class="td-comp">\(O(K)\)</td>
+                            <td>Bound Index Selection DFS</td>
+                            <td><a href="https://leetcode.com/problems/combinations/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#154</td>
+                            <td class="td-name">Permutations II</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(N \cdot N!)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Frequency Map Selection DFS</td>
+                            <td><a href="https://leetcode.com/problems/permutations-ii/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="td-id">#155</td>
+                            <td class="td-name">Matchsticks to Square</td>
+                            <td class="td-diff" style="color: var(--medium-color);">Medium</td>
+                            <td class="td-comp">\(O(4^N)\)</td>
+                            <td class="td-comp">\(O(N)\)</td>
+                            <td>Equal-Sum Partition DFS</td>
+                            <td><a href="https://leetcode.com/problems/matchsticks-to-square/" target="_blank" class="link-btn">Execute →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
